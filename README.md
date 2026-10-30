@@ -22,6 +22,8 @@ Agent Reach currently has no native Zhihu channel. This virtual adapter routes s
 
 ## Data and limitations
 
-Results are deduplicated by URL, ranked by embedding cosine similarity, and written to SQLite with source, date and URL metadata. A cited Markdown report is built from results with confirmed dates within the requested time window. Failures per source are explicitly reported. Unknown-dated hits are not presented as fresh.
+Results are deduplicated by URL, ranked by embedding cosine similarity, and written to SQLite with persistent embeddings, source, date and URL metadata. Re-query the saved vector store without collecting again:
+
+    python3 research.py "new natural language intent" --search-index --db research.sqlite3 --output from-index.md A cited Markdown report is built from results with confirmed dates within the requested time window. Failures per source are explicitly reported. Unknown-dated hits are not presented as fresh.
 
 The OpenBiliClaw-inspired portion is the query planning and embedding ranking pattern, not its complete evolving profile, persistent embedding index or candidate pool. The last30days-inspired report is a separate evidence-grounded generation stage; original scripts for watchlists and multi-source story clustering have not yet been integrated. This is a runnable prototype, not a finished production scheduler. Platform access policies, rate limits and login requirements apply. Research is read-only.
